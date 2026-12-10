@@ -31,16 +31,26 @@ jobs:
           sudo apt-get install -y \
             git zip unzip autoconf libtool pkg-config \
             zlib1g-dev libncurses5-dev libncursesw5-dev \
-            libtinfo5 cmake libffi-dev libssl-dev \
-            automake libltdl-dev
+            cmake libffi-dev libssl-dev automake libltdl-dev
+
+      - name: Install Android SDK
+        run: |
+          mkdir -p "$ANDROID_HOME"
+          yes | sdkmanager --licenses
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;37.0.2"
+          ls "$ANDROID_HOME/build-tools"
 
       - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip setuptools virtualenv
           python -m pip install buildozer Cython==0.29.34
 
-      - name: Build Android APK
-        run: yes | buildozer -v android debug
+      - name: Build APK
+        run: |
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
