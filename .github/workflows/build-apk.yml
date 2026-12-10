@@ -38,9 +38,13 @@ jobs:
         uses: android-actions/setup-android@v4
 
       
-      - name: Install Android SDK packages
+      - name: Create Buildozer SDK compatibility path
         run: |
-          sdkmanager --install "platforms;android-35" "build-tools;36.0.0"
+          mkdir -p "$ANDROID_HOME/tools/bin"
+          ln -sf "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$ANDROID_HOME/tools/bin/sdkmanager"
+          test -x "$ANDROID_HOME/tools/bin/sdkmanager"
+
+
 
 
 
