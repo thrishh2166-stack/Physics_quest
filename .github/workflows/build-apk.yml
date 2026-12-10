@@ -33,15 +33,14 @@ jobs:
             zlib1g-dev libncurses5-dev libncursesw5-dev \
             cmake libffi-dev libssl-dev automake libltdl-dev
 
-      - name: Install Android SDK
+      
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
         run: |
-          mkdir -p "$ANDROID_HOME"
-          yes | sdkmanager --licenses
-          sdkmanager --install \
-            "platform-tools" \
-            "platforms;android-35" \
-            "build-tools;37.0.2"
-          ls "$ANDROID_HOME/build-tools"
+          sdkmanager --install "platforms;android-35" "build-tools;37.0.2"
+
 
       - name: Install Buildozer
         run: |
